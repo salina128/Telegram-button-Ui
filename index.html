@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+body {
+    font-family: Arial;
+    background: #eaf3ff;
+    padding: 10px;
+}
+
+.btn {
+    padding: 15px;
+    margin: 8px 0;
+    border-radius: 12px;
+    color: white;
+    font-size: 15px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.row {
+    display: flex;
+    gap: 10px;
+}
+.row .btn { flex: 1; }
+
+.green { background: linear-gradient(135deg, #56ab2f, #a8e063); }
+.blue { background: linear-gradient(135deg, #36d1dc, #5b86e5); }
+.pink { background: linear-gradient(135deg, #ff758c, #ff7eb3); }
+.purple { background: linear-gradient(135deg, #667eea, #764ba2); }
+.red { background: linear-gradient(135deg, #ff5f6d, #ffc371); }
+
+.page { display: none; }
+.active { display: block; }
+</style>
+
+<script>
+let tg = window.Telegram.WebApp;
+tg.expand();
+
+function show(page) {
+    let pages = document.querySelectorAll('.page');
+    pages.forEach(p => p.classList.remove('active'));
+    document.getElementById(page).classList.add('active');
+}
+
+function buy(val){
+    tg.sendData(val);
+}
+</script>
+
+</head>
+
+<body>
+
+<!-- HOME -->
+<div id="home" class="page active">
+
+<div class="btn green" onclick="show('shop')">🛍️ Shop Store Now</div>
+
+<div class="row">
+    <div class="btn blue" onclick="show('profile')">👤 My Profile</div>
+    <div class="btn blue" onclick="show('payment')">💰 Add Balance</div>
+</div>
+
+<div class="row">
+    <div class="btn blue" onclick="show('history')">📄 All History</div>
+    <div class="btn blue" onclick="show('referral')">🎁 Referral</div>
+</div>
+
+<div class="btn red">🎰 Lucky Game</div>
+
+</div>
+
+<!-- SHOP -->
+<div id="shop" class="page">
+
+<div class="btn pink" onclick="buy('1000')">🔥 1K CC ₹2480</div>
+<div class="btn pink" onclick="buy('2000')">🔥 2K CC ₹3320</div>
+<div class="btn pink" onclick="buy('3000')">🔥 3K CC ₹5000</div>
+
+<div class="btn blue" onclick="buy('4000')">⚡ 4K CC ₹8880</div>
+<div class="btn blue" onclick="buy('5000')">⚡ 5K CC ₹11400</div>
+<div class="btn blue" onclick="buy('6000')">⚡ 6K CC ₹13920</div>
+
+<div class="btn purple" onclick="buy('7000')">💎 7K CC ₹15120</div>
+<div class="btn purple" onclick="buy('8000')">💎 8K CC ₹21000</div>
+<div class="btn purple" onclick="buy('9000')">💎 9K CC ₹29400</div>
+<div class="btn purple" onclick="buy('10000')">💎 10K CC ₹50400</div>
+
+<div class="btn green" onclick="show('payment')">💸 Pay Now</div>
+<div class="btn red" onclick="show('home')">🔙 Back</div>
+
+</div>
+
+<!-- PAYMENT -->
+<div id="payment" class="page">
+
+<div class="btn pink">💸 Pay via UPI</div>
+<div class="btn blue">💰 Pay via Binance</div>
+
+<div class="btn red" onclick="show('home')">🔙 Back</div>
+
+</div>
+
+<!-- PROFILE -->
+<div id="profile" class="page">
+
+<div class="btn blue">👤 User ID</div>
+<div class="btn green">💰 Balance: ₹0</div>
+
+<div class="btn red" onclick="show('home')">🔙 Back</div>
+
+</div>
+
+<!-- HISTORY -->
+<div id="history" class="page">
+
+<div class="btn blue">📜 No History Yet</div>
+
+<div class="btn red" onclick="show('home')">🔙 Back</div>
+
+</div>
+
+<!-- REFERRAL -->
+<div id="referral" class="page">
+
+<div class="btn purple">🎁 Earn 10%</div>
+<div class="btn blue">🔗 Your Link</div>
+
+<div class="btn red" onclick="show('home')">🔙 Back</div>
+
+</div>
+
+</body>
+</html>
